@@ -6,13 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>إلى وزت قلبي ❤️</title>
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Tajawal, Amiri, Aref Ruqaa -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>" />
 
   <style>
     :root {
@@ -121,6 +115,123 @@
         transform: translate(var(--tx), var(--ty)) scale(1.35) rotate(var(--rot));
         opacity: 0;
       }
+    }
+
+    /* Standalone layout utilities (no external CSS or font dependency) */
+    .relative { position: relative; }
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .items-center { align-items: center; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .flex-col { flex-direction: column; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mb-1 { margin-bottom: .25rem; }
+    .mb-2 { margin-bottom: .5rem; }
+    .mb-3 { margin-bottom: .75rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .mb-5 { margin-bottom: 1.25rem; }
+    .mt-1 { margin-top: .25rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mt-5 { margin-top: 1.25rem; }
+    .min-h-screen { min-height: 100vh; }
+    .min-h-\[1\.5rem\] { min-height: 1.5rem; }
+    .w-full { width: 100%; }
+    .max-w-sm { max-width: 24rem; }
+    .max-w-xl { max-width: 36rem; }
+    .h-16 { height: 4rem; }
+    .w-16 { width: 4rem; }
+    .gap-2 { gap: .5rem; }
+    .gap-2\.5 { gap: .625rem; }
+    .gap-2 { gap: .5rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+    .p-3 { padding: .75rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .p-7 { padding: 1.75rem; }
+    .p-8 { padding: 2rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-7 { padding-left: 1.75rem; padding-right: 1.75rem; }
+    .py-3 { padding-top: .75rem; padding-bottom: .75rem; }
+    .py-3\.5 { padding-top: .875rem; padding-bottom: .875rem; }
+    .py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .pb-20 { padding-bottom: 5rem; }
+    .pb-3 { padding-bottom: .75rem; }
+    .text-center { text-align: center; }
+    .text-xs { font-size: .75rem; line-height: 1rem; }
+    .text-sm { font-size: .875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+    .text-5xl { font-size: 3rem; line-height: 1; }
+    .text-6xl { font-size: 3.75rem; line-height: 1; }
+    .text-\[11px\] { font-size: 11px; line-height: 1rem; }
+    .font-medium { font-weight: 500; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .leading-loose { line-height: 2; }
+    .leading-relaxed { line-height: 1.625; }
+    .tracking-\[0\.42em\] { letter-spacing: .42em; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .whitespace-pre-line { white-space: pre-line; }
+    .rounded-full { border-radius: 9999px; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-3xl { border-radius: 1.5rem; }
+    .border { border-width: 1px; border-style: solid; }
+    .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+    .overflow-hidden { overflow: hidden; }
+    .z-10 { z-index: 10; }
+    .text-white { color: #fff; }
+    .text-rose-50 { color: #fff1f2; }
+    .text-rose-100 { color: #ffe4e6; }
+    .text-rose-200 { color: #fecdd3; }
+    .text-rose-200\/80 { color: rgba(254, 205, 211, .8); }
+    .text-rose-200\/85 { color: rgba(254, 205, 211, .85); }
+    .text-rose-300 { color: #fda4af; }
+    .bg-white\/5 { background: rgba(255, 255, 255, .05); }
+    .bg-white\/10 { background: rgba(255, 255, 255, .1); }
+    .bg-rose-950\/55 { background: rgba(76, 5, 25, .55); }
+    .bg-rose-600\/25 { background: rgba(225, 29, 72, .25); }
+    .bg-rose-600\/35 { background: rgba(225, 29, 72, .35); }
+    .border-rose-300\/40 { border-color: rgba(253, 164, 175, .4); }
+    .border-rose-200\/35 { border-color: rgba(254, 205, 211, .35); }
+    .border-rose-300\/35 { border-color: rgba(253, 164, 175, .35); }
+    .border-rose-900\/15 { border-color: rgba(136, 19, 55, .15); }
+    .placeholder-rose-200\/45::placeholder { color: rgba(254, 205, 211, .45); }
+    .bg-gradient-to-r { background: linear-gradient(to right, #e11d48, #ef4444); }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, .25), 0 4px 6px -4px rgba(0, 0, 0, .25); }
+    .drop-shadow { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .35)); }
+    .antialiased { -webkit-font-smoothing: antialiased; }
+    .outline-none { outline: 2px solid transparent; outline-offset: 2px; }
+    .transition { transition: all .15s ease; }
+    .hover\:bg-rose-500\/30:hover { background: rgba(244, 63, 94, .3); }
+    .hover\:bg-rose-500\/20:hover { background: rgba(244, 63, 94, .2); }
+    .hover\:bg-rose-600\/35:hover { background: rgba(225, 29, 72, .35); }
+    .hover\:brightness-110:hover { filter: brightness(1.1); }
+    .active\:scale-95:active { transform: scale(.95); }
+    .active\:scale-\[0\.98\]:active { transform: scale(.98); }
+    .focus\:border-rose-300:focus { border-color: #fda4af; }
+    .border-rose-300\/40 { border-color: rgba(253, 164, 175, .4); }
+
+    @media (min-width: 640px) {
+      .sm\:p-8 { padding: 2rem; }
+      .sm\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .sm\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+      .sm\:text-5xl { font-size: 3rem; line-height: 1; }
+      .sm\:text-6xl { font-size: 3.75rem; line-height: 1; }
+      .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+      .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+      .sm\:p-8 { padding: 2rem; }
     }
   </style>
 </head>
