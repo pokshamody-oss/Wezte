@@ -1,0 +1,435 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إلى وزت قلبي ❤️</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Tajawal, Amiri, Aref Ruqaa -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-dark: #22050f;
+      --bg-mid: #4d0b21;
+      --heart-red: #ff2e55;
+      --pink-start: #fbcfe8;
+      --pink-mid: #f9a8d4;
+      --pink-end: #f472b6;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Tajawal', sans-serif;
+      color: #fff5f7;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(244, 63, 94, 0.36), transparent 55%),
+        radial-gradient(circle at 82% 78%, rgba(190, 18, 60, 0.46), transparent 55%),
+        linear-gradient(155deg, var(--bg-dark) 0%, var(--bg-mid) 52%, #1b030c 100%);
+      overflow-x: hidden;
+    }
+
+    .font-amiri { font-family: 'Amiri', serif; }
+    .font-ruqaa { font-family: 'Aref Ruqaa', serif; }
+
+    /* خلفية القلوب الحمراء العائمة */
+    #hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-heart {
+      position: absolute;
+      bottom: -44px;
+      color: var(--heart-red);
+      filter: drop-shadow(0 0 8px rgba(255, 46, 85, 0.55));
+      animation: riseHeart linear infinite;
+      user-select: none;
+    }
+
+    @keyframes riseHeart {
+      0% {
+        transform: translateY(0) scale(0.75) rotate(-8deg);
+        opacity: 0;
+      }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.65; }
+      100% {
+        transform: translateY(-112vh) scale(1.22) rotate(16deg);
+        opacity: 0;
+      }
+    }
+
+    /* بطاقات زجاجية رومانسية */
+    .glass {
+      background: rgba(255, 240, 244, 0.1);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 190, 205, 0.28);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38);
+    }
+
+    /* اهتزاز عند خطأ الرقم السري */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-9px); }
+      40%, 80% { transform: translateX(9px); }
+    }
+    .shake { animation: shake 0.42s ease; }
+
+    /* حركة الهدية قبل الفتح */
+    @keyframes giftBounce {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-6px) rotate(-3deg); }
+      75% { transform: translateY(-6px) rotate(3deg); }
+    }
+    .gift-idle { animation: giftBounce 2.2s infinite ease-in-out; }
+
+    /* الجواب الزهري */
+    .pink-envelope {
+      background: linear-gradient(145deg, var(--pink-start) 0%, var(--pink-mid) 55%, var(--pink-end) 100%);
+      color: #4a0d26;
+      box-shadow: 0 18px 40px rgba(244, 114, 182, 0.34);
+    }
+
+    /* انفجار القلوب عند الفتح أو فتح الهدية */
+    .burst {
+      position: fixed;
+      pointer-events: none;
+      z-index: 90;
+      font-size: 24px;
+      animation: burstOut 1.15s ease-out forwards;
+    }
+    @keyframes burstOut {
+      0% { transform: translate(0, 0) scale(0.7); opacity: 1; }
+      100% {
+        transform: translate(var(--tx), var(--ty)) scale(1.35) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body class="relative antialiased">
+
+  <!-- طبقة القلوب الحمراء -->
+  <div id="hearts-bg" aria-hidden="true"></div>
+
+  <!-- ==================== 1. شاشة القفل (PIN 312008) ==================== -->
+  <section id="lock-screen" class="relative z-10 flex min-h-screen items-center justify-center p-4">
+    <div id="lock-card" class="glass w-full max-w-sm rounded-3xl p-6 sm:p-8 text-center">
+      <div class="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-rose-600/35 border border-rose-300/40 text-3xl">
+        ❤️
+      </div>
+      <h1 class="font-ruqaa text-3xl sm:text-4xl text-rose-100 mb-1">إلى وزت قلبي</h1>
+      <p class="text-sm text-rose-200/85 mb-5">اكتبي الرقم السري عشان تفتحي الصفحة</p>
+
+      <input
+        id="pass-input"
+        type="password"
+        inputmode="numeric"
+        maxlength="6"
+        dir="ltr"
+        placeholder="••••••"
+        aria-label="الرقم السري"
+        class="w-full rounded-2xl border border-rose-200/35 bg-white/10 px-4 py-3 text-center text-xl font-bold tracking-[0.42em] text-white placeholder-rose-200/45 outline-none focus:border-rose-300"
+      />
+      <p id="pass-error" role="alert" class="min-h-[1.5rem] mt-2 text-xs text-rose-200"></p>
+
+      <!-- لوحة أرقام PIN -->
+      <div class="grid grid-cols-3 gap-2.5 mt-1" dir="ltr">
+        <button type="button" data-k="1" class="pin-k rounded-2xl bg-white/10 py-3 text-lg font-bold hover:bg-rose-500/30 active:scale-95">1</button>
+        <button type="button" data-k="2" class="pin-k rounded-2xl bg-white/10 py-3 text-lg font-bold hover:bg-rose-500/30 active:scale-95">2</button>
+        <button type="button" data-k="3" class="pin-k rounded-2xl bg-white/10 py-3 text-lg font-bold hover:bg-rose-500/30 active:scale-95">3</button>
+        <button type="button" data-k="4" class="pin-k rounded-2xl bg-white/10 py-3 text-lg font-bold hover:bg-rose-500/30 active:scale-95">4</button>
+        <button type="button" data-k="5" class="pin-k rounded-2xl bg-white/10 py-3 text-lg font-bold hover:bg-rose-500/30 active:scale-95">5</button>
+        <button type="button" data-k="6" class="pin-k rounded-2xl bg-white/10 py-3 text-lg font-bold hover:bg-rose-500/30 active:scale-95">6</button>
+        <button type="button" data-k="7" class="pin-k rounded-2xl bg-white/10 py-3 text-lg font-bold hover:bg-rose-500/30 active:scale-95">7</button>
+        <button type="button" data-k="8" class="pin-k rounded-2xl bg-white/10 py-3 text-lg font-bold hover:bg-rose-500/30 active:scale-95">8</button>
+        <button type="button" data-k="9" class="pin-k rounded-2xl bg-white/10 py-3 text-lg font-bold hover:bg-rose-500/30 active:scale-95">9</button>
+        <button type="button" id="pin-clr" class="rounded-2xl bg-white/5 py-3 text-xs font-medium text-rose-200 hover:bg-rose-500/20">مسح</button>
+        <button type="button" data-k="0" class="pin-k rounded-2xl bg-white/10 py-3 text-lg font-bold hover:bg-rose-500/30 active:scale-95">0</button>
+        <button type="button" id="pin-del" class="rounded-2xl bg-white/5 py-3 text-base text-rose-200 hover:bg-rose-500/20" aria-label="حذف رقم">⌫</button>
+      </div>
+
+      <button
+        id="unlock-btn"
+        type="button"
+        class="mt-4 w-full rounded-2xl bg-gradient-to-r from-rose-600 to-red-500 py-3.5 text-base font-bold text-white shadow-lg transition hover:brightness-110 active:scale-[0.98]"
+      >
+        افتحي ❤️
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== 2. المحتوى الرئيسي ==================== -->
+  <main id="main-app" class="relative z-10 hidden px-4 py-8 pb-20">
+    <div class="mx-auto max-w-xl space-y-5">
+
+      <!-- رسالة البداية -->
+      <header class="glass rounded-3xl p-7 text-center">
+        <p class="text-xs text-rose-200/80 mb-2">أول كلامي ليكي</p>
+        <h1 class="font-ruqaa text-5xl sm:text-6xl font-bold text-white drop-shadow">
+          إلى وزت قلبي
+        </h1>
+      </header>
+
+      <!-- الهدية المقفولة (لا تفتح إلا بالضغط عليها) -->
+      <section class="glass rounded-3xl p-6 text-center">
+        <button
+          id="gift-btn"
+          type="button"
+          class="gift-idle mx-auto flex flex-col items-center gap-2 rounded-3xl bg-rose-600/25 border border-rose-300/40 px-7 py-5 transition hover:bg-rose-600/35 active:scale-95"
+        >
+          <span id="gift-icon" class="text-6xl">🎁</span>
+          <span id="gift-label" class="text-sm font-bold text-rose-100">اضغطي هنا لفتح الهدية</span>
+        </button>
+
+        <div id="gift-message" class="hidden mt-5 rounded-2xl bg-rose-950/55 border border-rose-300/35 p-5">
+          <p class="font-amiri text-2xl sm:text-3xl text-rose-50 leading-relaxed">
+            أحلى عيون في الدنيا سحروني يوم ما شفتهم ❤️
+          </p>
+        </div>
+      </section>
+
+      <!-- عداد من يوم ما عرفنا بعض 19/5/2025 -->
+      <section class="glass rounded-3xl p-6 text-center">
+        <div class="text-xs text-rose-200/85 mb-1">من يوم ما عرفنا بعض</div>
+        <h2 class="text-xl font-bold text-white mb-4">19 / 5 / 2025</h2>
+        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2" dir="ltr">
+          <div class="rounded-2xl bg-white/10 p-3">
+            <div id="meet-y" class="text-xl font-extrabold tabular-nums">0</div>
+            <div class="text-[11px] text-rose-200">Years</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 p-3">
+            <div id="meet-m" class="text-xl font-extrabold tabular-nums">0</div>
+            <div class="text-[11px] text-rose-200">Months</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 p-3">
+            <div id="meet-d" class="text-xl font-extrabold tabular-nums">0</div>
+            <div class="text-[11px] text-rose-200">Days</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 p-3">
+            <div id="meet-h" class="text-xl font-extrabold tabular-nums">00</div>
+            <div class="text-[11px] text-rose-200">Hours</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 p-3">
+            <div id="meet-min" class="text-xl font-extrabold tabular-nums">00</div>
+            <div class="text-[11px] text-rose-200">Min</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 p-3">
+            <div id="meet-s" class="text-xl font-extrabold text-rose-300 tabular-nums">00</div>
+            <div class="text-[11px] text-rose-200">Sec</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- عداد تاريخ عيد ميلادها 3/1/2008 -->
+      <section class="glass rounded-3xl p-6 text-center">
+        <div class="text-xs text-rose-200/85 mb-1">تاريخ عيد ميلادها 🎂</div>
+        <h2 class="text-xl font-bold text-white mb-2">3 / 1 / 2008</h2>
+        <p id="bday-age" class="text-sm text-rose-100 mb-3"></p>
+        <div class="grid grid-cols-4 gap-2" dir="ltr">
+          <div class="rounded-2xl bg-white/10 p-3">
+            <div id="bd-d" class="text-xl font-extrabold tabular-nums">0</div>
+            <div class="text-[11px] text-rose-200">Days</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 p-3">
+            <div id="bd-h" class="text-xl font-extrabold tabular-nums">00</div>
+            <div class="text-[11px] text-rose-200">Hours</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 p-3">
+            <div id="bd-m" class="text-xl font-extrabold tabular-nums">00</div>
+            <div class="text-[11px] text-rose-200">Min</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 p-3">
+            <div id="bd-s" class="text-xl font-extrabold text-rose-300 tabular-nums">00</div>
+            <div class="text-[11px] text-rose-200">Sec</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- رسالة بحبك -->
+      <section class="glass rounded-3xl p-6 text-center">
+        <p class="font-ruqaa text-4xl sm:text-5xl text-rose-100">بحبك ❤️</p>
+      </section>
+
+      <!-- جواب زهري بقلب أحمر -->
+      <section class="pink-envelope rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+        <div class="flex items-center justify-between mb-4 border-b border-rose-900/15 pb-3">
+          <span class="text-sm font-bold">جواب ليكي</span>
+          <span class="text-3xl" aria-label="قلب أحمر">❤️</span>
+        </div>
+        <div class="font-amiri text-xl sm:text-2xl leading-loose whitespace-pre-line">حبيتك من اول يوم شفت وهفضل احبك طول عمرى.
+اسف علي كل حاجه غلط عملتها،اسف لعيونك لو فيوم دمعه نزلت منها علشان قسيت عليكى،اسف لو مش عارف ابقي جمبك،اسف....
+هفضل احبك لحد اخر يوم ف عمرى انتي اغلي حد عندى واغلي حاجه ليا
+بحبك يا وزتي ♥️</div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    // ثوابت الصفحة
+    const PASSCODE = '312008';
+    const MEET_DATE = new Date(2025, 4, 19, 0, 0, 0); // 19/5/2025
+    const BDAY_DATE = new Date(2008, 0, 3, 0, 0, 0);  // 3/1/2008
+
+    // إنشاء قلوب حمراء عائمة في الخلفية
+    (function initHearts() {
+      const heartsBg = document.getElementById('hearts-bg');
+      for (let i = 0; i < 28; i++) {
+        const el = document.createElement('span');
+        el.className = 'bg-heart';
+        el.textContent = i % 5 === 0 ? '♥' : '❤️';
+        el.style.left = `${Math.random() * 100}%`;
+        el.style.fontSize = `${14 + Math.random() * 20}px`;
+        el.style.animationDuration = `${7 + Math.random() * 9}s`;
+        el.style.animationDelay = `${-Math.random() * 12}s`;
+        heartsBg.appendChild(el);
+      }
+    })();
+
+    // تأثير انفجار القلوب
+    function burst(x, y, count = 16) {
+      for (let i = 0; i < count; i++) {
+        const s = document.createElement('span');
+        s.className = 'burst';
+        s.textContent = '❤️';
+        s.style.left = `${x}px`;
+        s.style.top = `${y}px`;
+        const angle = (Math.PI * 2 * i) / count;
+        const dist = 70 + Math.random() * 110;
+        s.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        s.style.setProperty('--ty', `${Math.sin(angle) * dist - 30}px`);
+        s.style.setProperty('--rot', `${(Math.random() - 0.5) * 80}deg`);
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 1200);
+      }
+    }
+
+    // منطق شاشة القفل
+    const passInput = document.getElementById('pass-input');
+    const passError = document.getElementById('pass-error');
+    const lockCard = document.getElementById('lock-card');
+
+    function unlock() {
+      if (passInput.value === PASSCODE) {
+        document.getElementById('lock-screen').classList.add('hidden');
+        document.getElementById('main-app').classList.remove('hidden');
+        burst(window.innerWidth / 2, window.innerHeight / 2, 20);
+      } else {
+        passError.textContent = 'الرقم السري غلط، جربي تاني ❤️';
+        lockCard.classList.remove('shake');
+        void lockCard.offsetWidth;
+        lockCard.classList.add('shake');
+      }
+    }
+
+    document.querySelectorAll('.pin-k').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (passInput.value.length < 6) {
+          passInput.value += btn.dataset.k;
+          passError.textContent = '';
+          if (passInput.value.length === 6) unlock();
+        }
+      });
+    });
+
+    document.getElementById('pin-clr').addEventListener('click', () => {
+      passInput.value = '';
+      passError.textContent = '';
+    });
+
+    document.getElementById('pin-del').addEventListener('click', () => {
+      passInput.value = passInput.value.slice(0, -1);
+      passError.textContent = '';
+    });
+
+    document.getElementById('unlock-btn').addEventListener('click', unlock);
+    passInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') unlock();
+    });
+
+    // فتح الهدية بالضغط فقط
+    let giftOpened = false;
+    document.getElementById('gift-btn').addEventListener('click', (e) => {
+      if (giftOpened) return;
+      giftOpened = true;
+      const btn = e.currentTarget;
+      btn.classList.remove('gift-idle');
+      document.getElementById('gift-icon').textContent = '🎉';
+      document.getElementById('gift-label').textContent = 'اتفتحت الهدية';
+      document.getElementById('gift-message').classList.remove('hidden');
+      const rect = btn.getBoundingClientRect();
+      burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 22);
+    });
+
+    // حساب الفرق بالسنوات والشهور والأيام
+    function diffYMD(from, to) {
+      let y = to.getFullYear() - from.getFullYear();
+      let m = to.getMonth() - from.getMonth();
+      let d = to.getDate() - from.getDate();
+      if (d < 0) {
+        m -= 1;
+        d += new Date(to.getFullYear(), to.getMonth(), 0).getDate();
+      }
+      if (m < 0) {
+        y -= 1;
+        m += 12;
+      }
+      return { y: Math.max(0, y), m: Math.max(0, m), d: Math.max(0, d) };
+    }
+
+    // تحديث العدادات كل ثانية
+    function tick() {
+      try {
+        const now = new Date();
+
+        // عداد 19/5/2025
+        const meet = diffYMD(MEET_DATE, now);
+        document.getElementById('meet-y').textContent = meet.y;
+        document.getElementById('meet-m').textContent = meet.m;
+        document.getElementById('meet-d').textContent = meet.d;
+        document.getElementById('meet-h').textContent = String(now.getHours()).padStart(2, '0');
+        document.getElementById('meet-min').textContent = String(now.getMinutes()).padStart(2, '0');
+        document.getElementById('meet-s').textContent = String(now.getSeconds()).padStart(2, '0');
+
+        // عمرها + العد التنازلي لعيد ميلادها 3/1/2008
+        const age = diffYMD(BDAY_DATE, now);
+        document.getElementById('bday-age').textContent =
+          `عمرها دلوقتي: ${age.y} سنة و ${age.m} شهر و ${age.d} يوم — والمتبقي لعيد ميلادها القادم:`;
+
+        let nextBday = new Date(now.getFullYear(), 0, 3, 0, 0, 0);
+        if (now >= nextBday) nextBday = new Date(now.getFullYear() + 1, 0, 3, 0, 0, 0);
+        const rem = Math.max(0, nextBday - now);
+
+        document.getElementById('bd-d').textContent = Math.floor(rem / 86400000);
+        document.getElementById('bd-h').textContent = String(Math.floor((rem / 3600000) % 24)).padStart(2, '0');
+        document.getElementById('bd-m').textContent = String(Math.floor((rem / 60000) % 60)).padStart(2, '0');
+        document.getElementById('bd-s').textContent = String(Math.floor((rem / 1000) % 60)).padStart(2, '0');
+      } catch (err) {
+        console.error('Counter error:', err);
+      }
+    }
+
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
+```
